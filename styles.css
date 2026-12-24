@@ -702,6 +702,17 @@ textarea {
   overflow-x: auto;
   white-space: nowrap;
   flex: 1;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
 }
 
 .check-actions {

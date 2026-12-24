@@ -69,6 +69,10 @@ function esc(value = '') {
     .replace(/'/g, '&#39;');
 }
 
+function formatInlineCode(value = '') {
+  return esc(value).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+}
+
 function showToast(message) {
   const el = document.getElementById('toast');
   if (!el) return;
@@ -515,7 +519,7 @@ function renderDiagnoseWorkbench() {
                         <div class="fix-panel">
                           <div class="field-label">Recommended Fix Steps (${esc(session.os.toUpperCase())})</div>
                           <ol class="fix-steps">
-                            ${hyp.fixSteps.map((step) => `<li>${esc(step)}</li>`).join('')}
+                            ${hyp.fixSteps.map((step) => `<li>${formatInlineCode(step)}</li>`).join('')}
                           </ol>
                           <div class="cmd-box">
                             <code class="cmd-code">${esc(cmd)}</code>
@@ -576,6 +580,7 @@ function bindIntakeEvents() {
       }
     });
 
+    expandedHypotheses.clear();
     renderDiagnoseWorkbench();
   };
 
@@ -928,7 +933,7 @@ function renderTicketsView() {
                           <td>${statusBadge(t.status)}</td>
                           <td>
                             <span style="font-weight:600;font-variant-numeric:tabular-nums;">${t.successLikelihood || 0}%</span>
-                            <div class="section-meta">${t.checksRun || 0} checks</div>
+                            <div class="section-meta">${t.checksRun || 0} ${(t.checksRun || 0) === 1 ? 'check' : 'checks'}</div>
                           </td>
                           <td>
                             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1101,7 +1106,7 @@ function renderRunbooksView() {
                     <h3 class="hyp-title">${esc(hyp.title)}</h3>
                     <p class="hyp-summary" style="margin:0;">${esc(hyp.summary)}</p>
                     <ol class="fix-steps">
-                      ${hyp.fixSteps.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}
+                      ${hyp.fixSteps.slice(0, 3).map((s) => `<li>${formatInlineCode(s)}</li>`).join('')}
                     </ol>
                     <div class="cmd-box">
                       <code class="cmd-code">${esc(cmd)}</code>
@@ -1202,7 +1207,7 @@ function renderInsightsView() {
                     <span class="section-meta">${c.rate !== null ? `${c.rate}% FCR` : 'Open only'} (${c.total} ticket${c.total === 1 ? '' : 's'})</span>
                   </div>
                   <div class="progress-track" style="margin-top:0;">
-                    <div class="progress-fill ${pct >= 75 ? 'high' : pct >= 50 ? 'moderate' : 'low'}" style="width:${c.rate !== null ? Math.max(pct, 6) : 6}%"></div>
+                    <div class="progress-fill ${pct >= 75 ? 'high' : pct >= 50 ? 'moderate' : 'low'}" style="width:${c.rate !== null && pct > 0 ? pct : 0}%"></div>
                   </div>
                 </div>
               `;

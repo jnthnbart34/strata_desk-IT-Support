@@ -26,15 +26,15 @@ export const CHANGE_OPTIONS = [
 ];
 
 export const IMPACT_OPTIONS = [
-  { id: 'low', label: 'Low — Minor inconvenience' },
-  { id: 'medium', label: 'Medium — Partial work blocked' },
-  { id: 'high', label: 'High — Completely blocked' },
+  { id: 'low', label: 'Low — Minor impact' },
+  { id: 'medium', label: 'Medium — Partial block' },
+  { id: 'high', label: 'High — Fully blocked' },
 ];
 
 export const URGENCY_OPTIONS = [
-  { id: 'low', label: 'Low — Can wait a few days' },
+  { id: 'low', label: 'Low — Next few days' },
   { id: 'medium', label: 'Medium — Needed today' },
-  { id: 'high', label: 'High — Immediate / deadline' },
+  { id: 'high', label: 'High — Immediate' },
 ];
 
 export const CATEGORIES = [
