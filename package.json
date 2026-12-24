@@ -1,0 +1,15 @@
+{
+  "name": "strata-desk-it-support",
+  "version": "1.0.0",
+  "description": "StrataDesk — Bayesian IT Support Diagnostic Help Desk for faster triage and higher first-contact resolution success.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/engine.test.js",
+    "check": "node --check src/data.js && node --check src/engine.js && node --check src/storage.js && node --check src/app.js && node --test tests/engine.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
