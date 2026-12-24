@@ -2,6 +2,8 @@
 
 StrataDesk is a zero-dependency IT support diagnostic help desk designed to diagnose issues faster and raise **first-contact resolution (FCR) success likelihood**.
 
+**Live Demo:** https://jnthnbart34.github.io/strata_desk-IT-Support/
+
 ## Why It Increases Resolution Success
 
 1. **Smart Symptom & Error-Code Triage** — Matches plain-English descriptions and exact codes (e.g., `DNS_PROBE_FINISHED_NXDOMAIN`, `AADSTS50076`, `NDR 550`, `169.254`, `BSOD`) to the right diagnostic category automatically.
