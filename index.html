@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataDesk — IT Support Diagnostic Help Desk</title>
+  <meta name="description" content="Guided Bayesian IT support diagnostic help desk that ranks root causes, recommends the fastest decisive checks, and maximizes first-contact resolution success." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101828' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3L3 8l9 5 9-5-9-5Z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3Cpath d='M3 18l9 5 9-5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L3 8l9 5 9-5-9-5Z" />
+            <path d="M3 13l9 5 9-5" />
+            <path d="M3 18l9 5 9-5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">StrataDesk</h1>
+          <span class="brand-subtitle">IT Support Diagnostics</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button id="tab-diagnose" class="nav-tab active" data-view="diagnose" type="button">Diagnose</button>
+        <button id="tab-tickets" class="nav-tab" data-view="tickets" type="button">
+          Tickets <span id="nav-ticket-count" class="nav-count">0</span>
+        </button>
+        <button id="tab-runbooks" class="nav-tab" data-view="runbooks" type="button">Runbooks</button>
+        <button id="tab-insights" class="nav-tab" data-view="insights" type="button">Insights</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="sr-only" for="global-os">Default OS</label>
+        <select id="global-os" class="select-compact" title="Target operating system for diagnostic commands">
+          <option value="windows">Windows 10/11</option>
+          <option value="macos">macOS</option>
+          <option value="linux">Linux</option>
+        </select>
+        <button id="btn-new-session" class="btn btn-secondary btn-sm" type="button">New Case</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" aria-live="polite"></main>
+
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title">Escalation Packet</h2>
+          <p id="modal-subtitle" class="modal-subtitle">High-context handoff ready for Tier 2/3 engineering.</p>
+        </div>
+        <button id="btn-close-modal" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
